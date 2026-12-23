@@ -140,9 +140,44 @@ footer a{color:#fff}
 .carrossel-pontos button{width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer;padding:0}
 .carrossel-pontos button[aria-current="true"]{background:#fff}
 @media(max-width:620px){.beneficios{grid-template-columns:1fr}.resultados{padding-top:36px}.resultado img{aspect-ratio:4/3}.carrossel-moldura{border-radius:24px}}
+
+/* abertura com o logotipo */
+.abertura{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .abertura{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;
+    background:radial-gradient(ellipse at center,#214981,var(--navy) 65%);
+    animation:encerrar-abertura 3s ease both}
+  .abertura img{width:clamp(140px,32vw,220px);height:auto;filter:drop-shadow(0 12px 24px rgba(0,0,0,.22));
+    animation:entrada-logotipo 3s ease both}
+  body:focus-within .abertura{display:none}
+  @keyframes encerrar-abertura{
+    0%,85%{opacity:1;visibility:visible}
+    100%{opacity:0;visibility:hidden}
+  }
+  @keyframes entrada-logotipo{
+    0%{opacity:0;transform:translateY(14px) scale(.92)}
+    24%,85%{opacity:1;transform:translateY(0) scale(1)}
+    100%{opacity:0;transform:scale(1.04)}
+  }
+}
+@media print{.abertura{display:none}}
+
+/* depoimentos */
+.depoimentos{background:var(--gelo)}
+.depoimentos-lista{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px;margin:22px 0}
+.depoimentos-lista li{background:#fff;border:1px solid #dce9f5;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(10,42,102,.07)}
+.depoimentos-lista h3{margin:7px 0 4px;font-size:1.06rem;color:var(--navy)}
+.depoimentos-estrelas{color:#925000;letter-spacing:.12em;font-size:1.15rem;line-height:1}
+.depoimentos-fonte{font-size:.92rem}
+.depoimentos-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:12px}
+.depoimentos-links a{color:var(--navy);font-weight:700;text-underline-offset:.2em}
 </style>
 </head>
 <body>
+
+<div class="abertura" aria-hidden="true">
+  <img src="logotipo.png" alt="" width="220" height="199" fetchpriority="high">
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -159,6 +194,7 @@ footer a{color:#fff}
     <nav aria-label="Menu principal">
       <a href="#servicos">Serviços</a>
       <a href="#como-funciona">Como funciona</a>
+      <a href="#depoimentos">Depoimentos</a>
       <a href="#contato">Contato</a>
     </nav>
   </div>
@@ -273,6 +309,44 @@ footer a{color:#fff}
         <li><strong>Agende o atendimento</strong>Combinamos o dia e o horário que ficam bons para você.</li>
         <li><strong>Receba o estofado limpo</strong>Fazemos a higienização e você volta a usar com tranquilidade.</li>
       </ol>
+    </div>
+  </section>
+
+  <section class="depoimentos" id="depoimentos" aria-labelledby="titulo-depoimentos">
+    <div class="wrap">
+      <h2 id="titulo-depoimentos">Depoimentos</h2>
+      <ul class="depoimentos-lista">
+        <li>
+          <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+          <h3>Cristiano lima</h3>
+          <p>Elogiou a qualidade do serviço e destacou a rapidez, o capricho e o bom atendimento.</p>
+        </li>
+        <li>
+          <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+          <h3>Maria Neide Moura Martins de Andrade</h3>
+          <p>Recomendou o serviço pela pontualidade, pela responsabilidade e pelo cuidado com o trabalho.</p>
+        </li>
+        <li>
+          <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+          <h3>Paula Moura Mendonça</h3>
+          <p>Recomendou a empresa pelo bom atendimento e pelo compromisso com o serviço contratado.</p>
+        </li>
+        <li>
+          <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+          <h3>Pollyanna Moura</h3>
+          <p>Contou que o sofá ficou com aspecto de novo e elogiou a atenção da equipe.</p>
+        </li>
+        <li>
+          <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+          <h3>Eliziene Moura</h3>
+          <p>Disse que o sofá e os pufes ficaram como novos e recomendou o trabalho.</p>
+        </li>
+      </ul>
+      <p class="depoimentos-fonte">Comentários resumidos de avaliações do Google reproduzidas pelo Achei o Profissional.</p>
+      <div class="depoimentos-links">
+        <a href="https://maps.app.goo.gl/QpA5LrcTAvbyYG1b6" target="_blank" rel="noopener">Ver avaliações no Google</a>
+        <a href="https://acheioprofissional.com.br/p/joseph-clean-higienizacao-e-limpeza-de-estofados" target="_blank" rel="noopener">Ler comentários completos</a>
+      </div>
     </div>
   </section>
 
