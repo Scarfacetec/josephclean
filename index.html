@@ -171,6 +171,21 @@ footer a{color:#fff}
 .depoimentos-fonte{font-size:.92rem}
 .depoimentos-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:12px}
 .depoimentos-links a{color:var(--navy);font-weight:700;text-underline-offset:.2em}
+
+/* pagamentos */
+.pagamentos{background:#fff}
+.pagamentos-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:24px;list-style:none}
+.pagamentos-opcao{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:16px;padding:18px;background:var(--gelo);border:1px solid #dce9f5;border-radius:16px}
+.pagamentos-opcao h3{font-family:var(--titulo);font-size:1.3rem;color:var(--navy)}
+.pagamentos-opcao p{font-size:.94rem;line-height:1.45}
+.pagamentos-opcao a{text-underline-offset:.18em}
+.pagamentos-simbolo{display:grid;place-items:center;width:56px;height:52px;border-radius:12px;background:#fff;color:var(--navy)}
+.pagamentos-simbolo img{width:46px;height:auto}
+.icone-cartao{position:relative;width:32px;height:22px;border:2px solid currentColor;border-radius:4px}
+.icone-cartao::before{content:"";position:absolute;inset:4px 0 auto;border-top:3px solid currentColor}
+.icone-cartao::after{content:"";position:absolute;left:4px;bottom:3px;width:7px;border-bottom:2px solid currentColor}
+.icone-dinheiro{display:grid;place-items:center;width:34px;height:22px;border:2px solid currentColor;border-radius:4px;font-size:.74rem;font-weight:700;color:var(--verde)}
+@media (max-width:800px){header nav{gap:12px;font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -195,6 +210,7 @@ footer a{color:#fff}
       <a href="#servicos">Serviços</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#depoimentos">Depoimentos</a>
+      <a href="#pagamentos">Pagamento</a>
       <a href="#contato">Contato</a>
     </nav>
   </div>
@@ -318,35 +334,60 @@ footer a{color:#fff}
       <ul class="depoimentos-lista">
         <li>
           <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
-          <h3>Cristiano lima</h3>
-          <p>Elogiou a qualidade do serviço e destacou a rapidez, o capricho e o bom atendimento.</p>
-        </li>
-        <li>
-          <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
           <h3>Maria Neide Moura Martins de Andrade</h3>
-          <p>Recomendou o serviço pela pontualidade, pela responsabilidade e pelo cuidado com o trabalho.</p>
-        </li>
-        <li>
-          <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
-          <h3>Paula Moura Mendonça</h3>
-          <p>Recomendou a empresa pelo bom atendimento e pelo compromisso com o serviço contratado.</p>
-        </li>
-        <li>
-          <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
-          <h3>Pollyanna Moura</h3>
-          <p>Contou que o sofá ficou com aspecto de novo e elogiou a atenção da equipe.</p>
+          <blockquote><p>“Serviço muito bom, profissional responsável, pontual e caprichoso, super indico.”</p></blockquote>
         </li>
         <li>
           <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
           <h3>Eliziene Moura</h3>
-          <p>Disse que o sofá e os pufes ficaram como novos e recomendou o trabalho.</p>
+          <blockquote><p>“Trabalho perfeito , meu sofá e meus puffs”</p></blockquote>
+        </li>
+        <li>
+          <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+          <h3>Ayla Maria Ferreira Moura</h3>
+          <blockquote><p>“Pontualidade, qualidade, confiança.”</p></blockquote>
+        </li>
+        <li>
+          <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+          <h3>junim Lindo e maravilhoso</h3>
+          <blockquote><p>“Ótimo trabalho”</p></blockquote>
+        </li>
+        <li>
+          <span class="depoimentos-estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+          <h3>clarissa campelo</h3>
+          <blockquote><p>“Excelente”</p></blockquote>
         </li>
       </ul>
-      <p class="depoimentos-fonte">Comentários resumidos de avaliações do Google reproduzidas pelo Achei o Profissional.</p>
+      <p class="depoimentos-fonte">Avaliações publicadas no Google Maps.</p>
       <div class="depoimentos-links">
         <a href="https://maps.app.goo.gl/QpA5LrcTAvbyYG1b6" target="_blank" rel="noopener">Ver avaliações no Google</a>
-        <a href="https://acheioprofissional.com.br/p/joseph-clean-higienizacao-e-limpeza-de-estofados" target="_blank" rel="noopener">Ler comentários completos</a>
       </div>
+    </div>
+  </section>
+
+  <section class="pagamentos" id="pagamentos" aria-labelledby="titulo-pagamentos">
+    <div class="wrap">
+      <h2 id="titulo-pagamentos">Formas de pagamento</h2>
+      <ul class="pagamentos-lista">
+        <li class="pagamentos-opcao">
+          <span class="pagamentos-simbolo" aria-hidden="true">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Pix_(Brazil)_logo.svg/330px-Pix_(Brazil)_logo.svg.png" alt="" width="46" height="16" loading="lazy">
+          </span>
+          <h3>Pix</h3>
+        </li>
+        <li class="pagamentos-opcao">
+          <span class="pagamentos-simbolo" aria-hidden="true"><span class="icone-dinheiro">R$</span></span>
+          <h3>Dinheiro</h3>
+        </li>
+        <li class="pagamentos-opcao">
+          <span class="pagamentos-simbolo" aria-hidden="true"><span class="icone-cartao"></span></span>
+          <div>
+            <h3>Cartão</h3>
+            <p>Com opção de parcelamento.</p>
+            <p><a href="https://wa.me/5585988874694?text=Ol%C3%A1%21%20Quais%20bandeiras%20de%20cart%C3%A3o%20voc%C3%AAs%20aceitam%3F" target="_blank" rel="noopener">Consultar bandeiras aceitas</a></p>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -359,7 +400,6 @@ footer a{color:#fff}
           <div><dt>WhatsApp e telefone</dt><dd><a href="https://wa.me/5585988874694" target="_blank" rel="noopener">(85) 98887-4694</a></dd></div>
           <div><dt>Endereço</dt><dd>R. Prof. Walmique, Floresta<br>Fortaleza - CE, 60340-600<br><a href="https://maps.app.goo.gl/QpA5LrcTAvbyYG1b6" target="_blank" rel="noopener">Ver a empresa no Google</a></dd></div>
           <div><dt>Horário</dt><dd>Atendimento até as 18h</dd></div>
-          <div><dt>Formas de pagamento</dt><dd>Pix, dinheiro e cartão, com opção de parcelamento.</dd></div>
           <div><dt>Redes sociais</dt><dd>
             <ul class="redes">
               <li><a href="https://www.instagram.com/josephclean.higienizacao/" target="_blank" rel="noopener" aria-label="Instagram da Joseph Clean (@josephclean.higienizacao)"><svg viewBox="0 0 24 24"><use href="#i-insta"/></svg></a></li>
